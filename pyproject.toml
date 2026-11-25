@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reseller-inventory-aging"
+version = "1.0.0"
+description = "Local-first listing age reports and markdown suggestions for eBay and Amazon inventory"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+inventory-aging = "inventory_aging.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["inventory_aging*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
